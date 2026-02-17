@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine for Debbie</title>
+  <style>
+    :root{
+      --cream:#FFF4E6;
+      --cream2:#FFE9D2;
+      --red:#D7263D;
+      --red2:#FF4D6D;
+      --ink:#2A0E12;
+      --glass: rgba(255,255,255,.18);
+      --glass2: rgba(255,255,255,.10);
+      --shadow: 0 20px 60px rgba(0,0,0,.18);
+      --shadow2: 0 10px 30px rgba(0,0,0,.12);
+      --ring: 0 0 0 3px rgba(215,38,61,.28);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(255,77,109,.18), transparent 60%),
+        radial-gradient(900px 700px at 80% 30%, rgba(215,38,61,.16), transparent 55%),
+        linear-gradient(180deg, var(--cream) 0%, var(--cream2) 100%);
+      overflow-x:hidden;
+    }
+
+    
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      width:18px; height:18px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, var(--red) 0%, var(--red2) 100%);
+      filter: drop-shadow(0 10px 12px rgba(215,38,61,.22));
+      opacity:.85;
+      animation: floatUp linear forwards;
+    }
+    .heart:before,
+    .heart:after{
+      content:"";
+      position:absolute;
+      width:18px; height:18px;
+      background: inherit;
+      border-radius:50%;
+    }
+    .heart:before{ left:-9px; top:0; }
+    .heart:after{ left:0; top:-9px; }
+
+    @keyframes floatUp{
+      from{ transform: translateY(10vh) rotate(45deg) scale(var(--s,1)); opacity:0; }
+      10%{ opacity:.9; }
+      to{ transform: translateY(-120vh) rotate(45deg) scale(var(--s,1)); opacity:0; }
+    }
+
+ 
+    .app{
+      position:relative;
+      z-index:1;
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .page{
+      width:min(980px, 100%);
+      display:none;
+      animation: pop .35s ease both;
+    }
+    .page.active{ display:block; }
+    @keyframes pop{
+      from{ transform: translateY(10px) scale(.98); opacity:0; }
+      to{ transform: translateY(0) scale(1); opacity:1; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.22));
+      border:1px solid rgba(215,38,61,.15);
+      box-shadow: var(--shadow);
+      border-radius:28px;
+      overflow:hidden;
+      backdrop-filter: blur(14px);
+    }
+
+    .header{
+      padding:26px 28px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      border-bottom:1px solid rgba(215,38,61,.10);
+      background:
+        radial-gradient(600px 200px at 20% 0%, rgba(255,77,109,.22), transparent 65%),
+        radial-gradient(600px 220px at 80% 10%, rgba(215,38,61,.14), transparent 60%);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:44px; height:44px;
+      border-radius:14px;
+      background: linear-gradient(135deg, var(--red) 0%, var(--red2) 100%);
+      box-shadow: 0 16px 30px rgba(215,38,61,.28);
+      position:relative;
+    }
+    .logo:before{
+      content:"❤";
+      position:absolute; inset:0;
+      display:grid; place-items:center;
+      color:white;
+      font-size:22px;
+      text-shadow: 0 6px 18px rgba(0,0,0,.25);
+    }
+    h1{
+      margin:0;
+      font-size: clamp(20px, 2.6vw, 30px);
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0;
+      opacity:.75;
+      font-size: 14px;
+    }
+
+    .content{ padding:28px; }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+    }
+    @media (max-width: 860px){
+      .grid2{ grid-template-columns: 1fr; }
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.55);
+      border:1px solid rgba(215,38,61,.18);
+      box-shadow: var(--shadow2);
+      font-size: 13px;
+      opacity:.9;
+    }
+
+    .btnRow{ display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
+
+    .btn{
+      cursor:pointer;
+      border:none;
+      border-radius:16px;
+      padding:12px 16px;
+      font-weight:700;
+      letter-spacing:.2px;
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+      user-select:none;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btnPrimary{
+      background: linear-gradient(135deg, var(--red) 0%, var(--red2) 100%);
+      color:#fff;
+      box-shadow: 0 18px 38px rgba(215,38,61,.28);
+    }
+    .btnPrimary:hover{ filter:brightness(1.03); transform: translateY(-1px); }
+    .btnGhost{
+      background: rgba(255,255,255,.55);
+      color:var(--ink);
+      border:1px solid rgba(215,38,61,.20);
+      box-shadow: var(--shadow2);
+    }
+    .btnGhost:hover{ transform: translateY(-1px); }
+
+    .input{
+      width:100%;
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px solid rgba(215,38,61,.22);
+      background: rgba(255,255,255,.55);
+      outline:none;
+      box-shadow: inset 0 0 0 0 rgba(215,38,61,.0);
+      transition: box-shadow .15s ease;
+      font-size:16px;
+    }
+    .input:focus{ box-shadow: var(--ring); }
+
+    .note{
+      font-size:13px;
+      opacity:.75;
+      margin-top:10px;
+      line-height:1.35;
+    }
+
+   
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 980px){ .gallery{ grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 640px){ .gallery{ grid-template-columns: repeat(2, 1fr); } }
+
+    .tile{
+      aspect-ratio: 1 / 1.15;
+      border-radius:24px;
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(180px 180px at 30% 20%, rgba(255,77,109,.25), transparent 60%),
+        radial-gradient(200px 190px at 70% 70%, rgba(215,38,61,.18), transparent 58%),
+        rgba(255,255,255,.40);
+      border:1px solid rgba(215,38,61,.15);
+      box-shadow: 0 18px 45px rgba(0,0,0,.14);
+      transform-style:preserve-3d;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .tile:hover{
+      transform: translateY(-6px) rotateX(6deg) rotateY(-6deg);
+      box-shadow: 0 26px 70px rgba(0,0,0,.18);
+      filter: saturate(1.06);
+    }
+    .tile img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+      transform: scale(1.02);
+      transition: transform .35s ease;
+      filter: contrast(1.02) saturate(1.05);
+    }
+    .tile:hover img{ transform: scale(1.08); }
+
+    .tile:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: conic-gradient(from 180deg, rgba(215,38,61,.0), rgba(215,38,61,.35), rgba(255,77,109,.0), rgba(215,38,61,.22), rgba(215,38,61,.0));
+      opacity:.55;
+      filter: blur(10px);
+      z-index:0;
+      animation: glowSpin 3.8s linear infinite;
+      pointer-events:none;
+    }
+    .tile:after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.10));
+      opacity:.55;
+      z-index:1;
+      pointer-events:none;
+    }
+    @keyframes glowSpin{
+      from{ transform: rotate(0deg); }
+      to{ transform: rotate(360deg); }
+    }
+    .tile .tag{
+      position:absolute;
+      left:12px; bottom:12px;
+      z-index:2;
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.58);
+      border:1px solid rgba(215,38,61,.18);
+      box-shadow: 0 10px 20px rgba(0,0,0,.12);
+      backdrop-filter: blur(10px);
+    }
+
+    
+    .envelopeStage{
+      display:grid;
+      place-items:center;
+      padding:18px 0 4px;
+    }
+    .envelope{
+      width:min(520px, 100%);
+      height:320px;
+      position:relative;
+      border-radius:26px;
+      box-shadow: 0 26px 70px rgba(0,0,0,.18);
+      background: rgba(255,255,255,.50);
+      border:1px solid rgba(215,38,61,.18);
+      overflow:hidden;
+    }
+
+    .envBase{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(700px 260px at 20% 0%, rgba(255,77,109,.22), transparent 60%),
+        radial-gradient(700px 280px at 80% 20%, rgba(215,38,61,.16), transparent 62%),
+        linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.25));
+    }
+
+    .envPocket{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      height:62%;
+      background: rgba(255,255,255,.35);
+      border-top:1px solid rgba(215,38,61,.18);
+      clip-path: polygon(0 100%, 0 0, 50% 55%, 100% 0, 100% 100%);
+      backdrop-filter: blur(10px);
+    }
+
+    .envFlap{
+      position:absolute;
+      left:0; right:0; top:0;
+      height:64%;
+      background: linear-gradient(135deg, rgba(215,38,61,.18), rgba(255,77,109,.10));
+      border-bottom:1px solid rgba(215,38,61,.18);
+      clip-path: polygon(0 0, 100% 0, 50% 68%);
+      transform-origin: top;
+      transform: rotateX(0deg);
+      transition: transform .55s cubic-bezier(.2,.9,.2,1);
+      filter: drop-shadow(0 18px 24px rgba(0,0,0,.10));
+    }
+
+    .seal{
+      position:absolute;
+      left:50%; top:56%;
+      transform: translate(-50%,-50%);
+      width:74px; height:74px;
+      border-radius:999px;
+      background: linear-gradient(135deg, var(--red) 0%, var(--red2) 100%);
+      box-shadow: 0 18px 40px rgba(215,38,61,.32);
+      display:grid; place-items:center;
+      color:#fff;
+      font-size:28px;
+      border: 2px solid rgba(255,255,255,.55);
+    }
+
+    .openHint{
+      position:absolute;
+      left:50%; bottom:18px;
+      transform: translateX(-50%);
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.58);
+      border:1px solid rgba(215,38,61,.18);
+      box-shadow: var(--shadow2);
+      font-size:13px;
+      opacity:.9;
+    }
+
+    .envelope.open .envFlap{ transform: rotateX(170deg); }
+
+   
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+      background: rgba(0,0,0,.22);
+      backdrop-filter: blur(8px);
+      z-index:50;
+    }
+    .modal.show{ display:flex; }
+    .letter{
+      width:min(760px, 100%);
+      border-radius:28px;
+      background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.35));
+      border:1px solid rgba(215,38,61,.18);
+      box-shadow: 0 30px 90px rgba(0,0,0,.22);
+      overflow:hidden;
+      position:relative;
+    }
+    .letterTop{
+      padding:18px 22px;
+      background:
+        radial-gradient(600px 220px at 20% 0%, rgba(255,77,109,.22), transparent 62%),
+        radial-gradient(600px 220px at 80% 0%, rgba(215,38,61,.14), transparent 62%);
+      border-bottom:1px solid rgba(215,38,61,.12);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .letterBody{
+      padding:22px;
+      line-height:1.65;
+      font-size:16px;
+    }
+    .sig{
+      margin-top:14px;
+      font-weight:800;
+      color:var(--red);
+      letter-spacing:.2px;
+    }
+
+    /* --- YouTube page --- */
+    .videoWrap{
+      border-radius:24px;
+      overflow:hidden;
+      border:1px solid rgba(215,38,61,.18);
+      box-shadow: var(--shadow2);
+      background: rgba(255,255,255,.30);
+    }
+    .videoWrap iframe{ width:100%; aspect-ratio: 16/9; border:0; display:block; }
+
+    .lyricsBox{
+      margin-top:14px;
+      padding:16px 18px;
+      border-radius:20px;
+      background: rgba(255,255,255,.55);
+      border:1px solid rgba(215,38,61,.18);
+      box-shadow: var(--shadow2);
+      line-height:1.6;
+      font-size:14px;
+      opacity:.95;
+    }
+
+    .tiny{
+      font-size:12px;
+      opacity:.68;
+      margin-top:10px;
+      line-height:1.35;
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      left:50%; bottom:18px;
+      transform:translateX(-50%);
+      background: rgba(255,255,255,.70);
+      border:1px solid rgba(215,38,61,.18);
+      box-shadow: var(--shadow2);
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:13px;
+      display:none;
+      z-index:60;
+      backdrop-filter: blur(10px);
+    }
+    .toast.show{ display:block; animation: pop .25s ease both; }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="app">
+    <!-- PAGE 1: Password gate -->
+    <section class="page active" id="page-lock">
+      <div class="card">
+        <div class="header">
+          <div class="brand">
+            <div class="logo"></div>
+            <div>
+              <h1> OPEN ME </h1>
+            </div>
+          </div>
+          <span class="pill">🔒 Password Required</span>
+        </div>
+
+        <div class="content">
+          <div class="grid2">
+            <div>
+              <h2 style="margin:0 0 8px; font-size:18px;">Enter the password</h2>
+              <p style="margin:0 0 14px; opacity:.78; line-height:1.45;">
+                Type the secret word to unlock the pages.
+              </p>
+              <input class="input" id="pw" type="password" placeholder="Password..." autocomplete="off"/>
+              <div class="btnRow">
+                <button class="btn btnPrimary" id="unlockBtn">Unlock</button>
+                <button class="btn btnGhost" id="hintBtn">Hint</button>
+              </div>
+              <p class="note">Password is case-insensitive. (Yes, I made it easy. Don’t get used to it.)</p>
+            </div>
+
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Music play + continue -->
+    <section class="page" id="page-music">
+      <div class="card">
+        <div class="header">
+          <div class="brand">
+            <div class="logo"></div>
+            <div>
+              <h1>Set the mood</h1>
+              <p class="sub">Tap play. Then proceed.</p>
+            </div>
+          </div>
+          <span class="pill">🎵 Background Music</span>
+        </div>
+
+        <div class="content">
+          <p style="margin:0 0 12px; opacity:.78; line-height:1.5;">
+            Browsers block autoplay. So the human must click play like a civilized creature.
+          </p>
+
+          <audio id="bgAudio" loop preload="auto">
+            <!-- Put your file next to index.html as: sound.mp3 -->
+            <source src="sound.mp3" type="audio/mpeg">
+          </audio>
+
+          <div class="btnRow">
+            <button class="btn btnPrimary" id="playBtn">Play Song</button>
+            <button class="btn btnGhost" id="pauseBtn">Pause</button>
+            <button class="btn btnPrimary" id="toGalleryBtn">Continue</button>
+          </div>
+
+          <p class="tiny">
+            click me like : <b> a normal </b> human  <b></b>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Gallery with 7 boxes -->
+    <section class="page" id="page-gallery">
+      <div class="card">
+        <div class="header">
+          <div class="brand">
+            <div class="logo"></div>
+            <div>
+              <h1>      HER    </h1>
+            </div>
+          </div>
+          <span class="pill">🖼️ Gallery</span>
+        </div>
+
+        <div class="content">
+    
+
+          <div class="gallery">
+            <div class="tile">
+              <img src="1.JPG" alt="Image 1"/>
+              <div class="tag">❤ 1</div>
+            </div>
+            <div class="tile">
+              <img src="2.JPG" alt="Image 2"/>
+              <div class="tag">❤ 2</div>
+            </div>
+            <div class="tile">
+              <img src="3.JPG" alt="Image 3"/>
+              <div class="tag">❤ 3</div>
+            </div>
+            <div class="tile">
+              <img src="4.JPG" alt="Image 4"/>
+              <div class="tag">❤ 4</div>
+            </div>
+            <div class="tile">
+              <img src="5.JPG" alt="Image 5"/>
+              <div class="tag">❤ 5</div>
+            </div>
+            <div class="tile">
+              <img src="6.JPG" alt="Image 6"/>
+              <div class="tag">❤ 6</div>
+            </div>
+            <div class="tile">
+              <img src="7.JPG" alt="Image 7"/>
+              <div class="tag">❤ 7</div>
+            </div>
+          </div>
+
+          <div class="btnRow" style="margin-top:18px;">
+            <button class="btn btnGhost" id="backToMusicBtn">Back</button>
+            <button class="btn btnPrimary" id="toEnvelopeBtn">Continue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Envelope + letter -->
+    <section class="page" id="page-envelope">
+      <div class="card">
+        <div class="header">
+          <div class="brand">
+            <div class="logo"></div>
+            <div>
+              <h1>An envelope for Debbie</h1>
+            </div>
+          </div>
+          <span class="pill">✉️ Love Letter</span>
+        </div>
+
+        <div class="content">
+          <div class="envelopeStage">
+            <div class="envelope" id="envelope">
+              <div class="envBase"></div>
+              <div class="envFlap"></div>
+              <div class="envPocket"></div>
+              <div class="seal">❤</div>
+              <div class="openHint">Click to open</div>
+            </div>
+          </div>
+
+          <div class="btnRow" style="justify-content:space-between; margin-top:18px;">
+            <button class="btn btnGhost" id="backToGalleryBtn">Back</button>
+            <button class="btn btnPrimary" id="toVideoBtn">Continue</button>
+          </div> 
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: YouTube video + "lyrics" (safe) -->
+    <section class="page" id="page-video">
+      <div class="card">
+        <div class="header">
+          <div class="brand">
+            <div class="logo"></div>
+          </div>
+          <span class="pill">📺 Video</span>
+        </div>
+
+        <div class="content">
+          <div class="videoWrap">
+            <!-- Replace VIDEO_ID with the YouTube id for "Sailor Song" you want -->
+            <iframe
+              id="yt"
+              src="https://www.youtube.com/embed/1lrFsXkT_rM?si=DApPy8NlD2ehey60"
+              title="YouTube video player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="lyricsBox">
+            <div style="font-weight:900; color:var(--red); margin-bottom:8px;">Little lines under the song</div>
+            <div id="safeLines"></div>
+          </div>
+
+          <div class="btnRow">
+            <button class="btn btnGhost" id="restartBtn">Restart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Letter Modal -->
+  <div class="modal" id="modal">
+    <div class="letter">
+      <div class="letterTop">
+        <div style="display:flex; gap:10px; align-items:center;">
+          <div style="font-size:22px;">❤</div>
+          <div style="font-weight:900;">A letter for Debbie</div>
+        </div>
+        <button class="btn btnGhost" id="closeModalBtn">Close</button>
+      </div>
+      <div class="letterBody" id="letterBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Hearts generator ----------
+    const hearts = document.getElementById('hearts');
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const size = 10 + Math.random()*18;
+      h.style.width = size + 'px';
+      h.style.height = size + 'px';
+      h.style.left = (Math.random()*100) + 'vw';
+      h.style.bottom = (-10 - Math.random()*20) + 'vh';
+      h.style.animationDuration = (6 + Math.random()*6) + 's';
+      h.style.setProperty('--s', (0.7 + Math.random()*1.1).toFixed(2));
+      h.style.opacity = (0.45 + Math.random()*0.55).toFixed(2);
+      hearts.appendChild(h);
+      setTimeout(()=> h.remove(), 14000);
+    }
+    // lots of hearts
+    for(let i=0;i<34;i++) spawnHeart();
+    setInterval(spawnHeart, 220);
+
+    // ---------- Tiny toast ----------
+    const toastEl = document.getElementById('toast');
+    let toastT;
+    function toast(msg){
+      clearTimeout(toastT);
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      toastT = setTimeout(()=> toastEl.classList.remove('show'), 2200);
+    }
+
+    // ---------- Page router ----------
+    const pages = ['page-lock','page-music','page-gallery','page-envelope','page-video'];
+    function go(id){
+      pages.forEach(p => document.getElementById(p).classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // ---------- Password gate ----------
+    const PASSWORD = 'love';
+    const pw = document.getElementById('pw');
+    document.getElementById('unlockBtn').onclick = () => {
+      const v = (pw.value || '').trim().toLowerCase();
+      if(v === PASSWORD){
+        toast('Unlocked. Try not to ruin it.');
+        go('page-music');
+      } else {
+        toast('Wrong. Again.');
+        pw.focus();
+      }
+    };
+    document.getElementById('hintBtn').onclick = () => toast('Hint: it’s literally “love”.');
+
+    pw.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter') document.getElementById('unlockBtn').click();
+    });
+
+    // ---------- Music controls ----------
+    const audio = document.getElementById('bgAudio');
+    document.getElementById('playBtn').onclick = async () => {
+      try{
+        await audio.play();
+        toast('Music playing.');
+      }catch(err){
+        toast('Could not play. Check song.mp3 file.');
+      }
+    };
+    document.getElementById('pauseBtn').onclick = () => { audio.pause(); toast('Paused.'); };
+
+    document.getElementById('toGalleryBtn').onclick = () => go('page-gallery');
+    document.getElementById('backToMusicBtn').onclick = () => go('page-music');
+
+    // ---------- Gallery -> Envelope ----------
+    document.getElementById('toEnvelopeBtn').onclick = () => go('page-envelope');
+    document.getElementById('backToGalleryBtn').onclick = () => go('page-gallery');
+
+    // ---------- Envelope + Letter ----------
+    const envelope = document.getElementById('envelope');
+    const modal = document.getElementById('modal');
+    const letterBody = document.getElementById('letterBody');
+
+    const LETTER_TEXT = `
+      <p><b>Debbie,</b></p>
+      <p>
+        I’m not good at pretending I don’t care, so I won’t.
+        You make ordinary days feel lighter—like the world remembers how to be kind.
+      </p>
+      <p>
+        If you ever doubt what you mean to me, read this again:
+        I’m grateful for you. I’m proud of you. And I choose you—on purpose.
+      </p>
+      <p>
+        Stay soft, stay fierce, stay you.
+      </p>
+      <div class="sig">— With love ❤</div>
+    `;
+
+    letterBody.innerHTML = LETTER_TEXT;
+
+    envelope.onclick = () => {
+      envelope.classList.toggle('open');
+      modal.classList.add('show');
+      toast('Opened.');
+    };
+    document.getElementById('closeModalBtn').onclick = () => modal.classList.remove('show');
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) modal.classList.remove('show'); });
+
+    // ---------- Envelope -> Video ----------
+    document.getElementById('toVideoBtn').onclick = () => go('page-video');
+
+    // ---------- Safe “lyrics-like” lines (original text) ----------
+    const safeLines = [
+      "I saw her in the rightest way",
+      "Looking like Anne Hathaway",
+      "Laughing while she hit her pen",
+      "And coughed, and coughed"
+    ];
+    document.getElementById('safeLines').innerHTML =
+      safeLines.map(l => `<div>• ${l}</div>`).join('');
+
+    // ---------- Restart ----------
+    document.getElementById('restartBtn').onclick = () => {
+      audio.pause();
+      audio.currentTime = 0;
+      pw.value = '';
+      envelope.classList.remove('open');
+      modal.classList.remove('show');
+      go('page-lock');
+      toast('Restarted.');
+    };
+  </script>
+</body>
+</html>
